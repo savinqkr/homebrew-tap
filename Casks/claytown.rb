@@ -8,12 +8,13 @@ cask "claytown" do
   homepage "https://github.com/savinqkr/claytown-releases"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Claytown.app"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Claytown.app"]
+  # Not signed with a paid Apple Developer ID: without this macOS refuses to open the app.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Claytown.app"]
   end
 
   zap trash: "~/Library/Application Support/Claytown"
