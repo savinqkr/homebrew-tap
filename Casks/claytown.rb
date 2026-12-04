@@ -1,6 +1,6 @@
 cask "claytown" do
-  version "0.2.0"
-  sha256 "e170d4f77596aa1c4d01d56ba0e43348f311f911fb0d8014d8c2f7f08a0f9dce"
+  version "0.2.1"
+  sha256 "65c530622e18cab674bfcb68c3ff2d6aa5e5c6a6513b628d3ff6721a12e37b07"
 
   url "https://github.com/savinqkr/claytown-releases/releases/download/v#{version}/Claytown-#{version}-arm64-mac.zip"
   name "Claytown"
@@ -12,7 +12,6 @@ cask "claytown" do
 
   app "Claytown.app"
 
-  # Not signed with a paid Apple Developer ID: without this macOS refuses to open the app.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Claytown.app"]
   end
