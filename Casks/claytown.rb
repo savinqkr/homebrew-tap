@@ -1,6 +1,6 @@
 cask "claytown" do
-  version "0.5.1"
-  sha256 "be8da1eaa40860af6413baf1a10770aaf732a2f31080fe3f8229c17e37bf5ac4"
+  version "0.5.2"
+  sha256 "bf3cff55f127a4de246c369dd3104732bc91cbb314dd90d67a6da7a6ab299cdb"
 
   url "https://github.com/savinqkr/claytown-releases/releases/download/v#{version}/Claytown-#{version}-arm64-mac.zip"
   name "Claytown"
